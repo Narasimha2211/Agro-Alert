@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pest Outbreak Alerts - AgroAlert</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0f8ff;
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    nav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .container {
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Alert Section */
+    .alert-section {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .alert-box {
+      flex: 1 1 300px;
+      max-width: 350px;
+      min-height: 300px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      background-color: #fff;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      text-align: center;
+    }
+
+    .alert-box:hover {
+      transform: scale(1.05);
+    }
+
+    .alert-box h4 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .alert-box p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      padding: 0 10px;
+    }
+
+    .alert-box button {
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .alert-box button:hover {
+      background-color: #45a049;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>Pest Outbreak Alerts</h1>
+</header>
+
+<!-- Navigation -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="weatheralert.html">Weather Alerts</a>
+  <a href="pestoutbreak.html">Pests</a>
+  <a href="govscheme.html">Govt Schemes</a>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+  <h1 style="text-align: center;">Learn about types of Pests</h1>
+
+  <!-- Alert Section -->
+  <div class="alert-section">
+    <!-- Pest Outbreak 1 -->
+    <a href="insect.html" class="alert-box">
+      <img src="insect.jpg" alt="Insect Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+      <div>
+        <h4>Insect Pests</h4>
+        <h5>Aphids (Homoptera)<br>
+            Whiteflies (Aleyrodidae)<br>
+            Cutworms (Noctuidae)<br>
+            Grasshoppers (Caelifera)<br>
+            Corn Borers (Ostrinia nubilalis)<br>
+            Flea Beetles (Alticidae)</h5>
+      </div>
+    </a>
+
+    <!-- Pest Outbreak 2 -->
+    <a href="Rodent.html" class="alert-box">
+      <img src="rodent.jpg" alt="Rodent Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+      <div>
+        <h4>Rodent Pests</h4>
+        <h5>Field Mice (Apodemus spp.)<br>
+            Rats (Rattus spp.)<br>
+            Voles (Microtus spp.)</h5>
+      </div>
+    </a>
+
+    <!-- Pest Outbreak 3 -->
+    <a href="FungalBacterial.html" class="alert-box">
+      <img src="fungalbacterial.jpg" alt="Fungal and Bacterial Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+      <div>
+        <h4>Fungal and Bacterial Pests</h4>
+        <h5>Powdery Mildew (Erysiphaceae)<br>
+            Blight (Phytophthora infestans)<br>
+            Fusarium Wilt (Fusarium oxysporum)</h5>
+      </div>
+    </a>
+
+     <!-- Pest Outbreak 4 -->
+     <a href="Nematode.html" class="alert-box">
+        <img src="nematode.jpg" alt="Nematode Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+        <div>
+          <h4>Nematode Pests</h4>
+          <h5>Root Knot Nematodes (Meloidogyne spp.)<br>
+            Cyst Nematodes (Heterodera spp.)</h5>
+        </div>
+      </a>
+
+       <!-- Pest Outbreak 5 -->
+    <a href="Bird.html" class="alert-box">
+        <img src="bird.jpg" alt="Bird Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+        <div>
+          <h4>Bird Pests</h4>
+          <h5>Pigeons (Columba livia)<br>
+            Sparrows (Passeridae)</h5>
+        </div>
+      </a>
+
+       <!-- Pest Outbreak 6 -->
+    <a href="Mammalian.html" class="alert-box">
+        <img src="mammalian.jpg" alt="Mammalian Pests" style="width: 100%; height: 150px; object-fit: contain; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+        <div>
+          <h4>Mammalian Pests</h4>
+          <h5>Deer (Cervidae)<br>
+            Wild Boars (Sus scrofa)</h5>
+        </div>
+      </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>&copy; 2025 AgroAlert | Privacy | Terms</p>
+</div>
+
+</body>
+</html>

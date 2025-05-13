@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Alerts - AgroAlert</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+      background-color: #f0f8ff;
+    }
+    :root {
+      --primary-color: #4CAF50;
+      --text-light: #ffffff;
+    }
+    .main-header {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      text-align: center;
+      padding: 37px 0;
+    }
+    nav {
+        width: 100%;
+        background-color: #000; /* Full-width black background */
+        display: flex;
+        justify-content: center;
+    }
+
+    nav a {
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+        text-align: center;
+        display: block;
+        width: auto;
+        font-size: 18px; /* Optional: Increase font size for links */
+    }
+
+    nav a:hover {
+        background-color: #ddd;
+        color: black;
+    }
+    .container {
+  padding: 30px;
+  max-width: 100%;
+  margin: auto;
+}
+
+    .weather-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-top: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+    .weather-card h2 {
+      margin-bottom: 20px;
+    }
+    .weather-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .weather-details div {
+      flex: 1 1 150px;
+      margin: 10px;
+      padding: 10px;
+    }
+    .advice {
+      background: #e7f5e8;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #333;
+      color: white;
+      margin-top: 40px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .search-container {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .search-container input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="main-header">
+  <h1>AgroAlert - Weather Alerts</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="weatheralert.html">Weather Alerts</a>
+  <a href="pestoutbreak.html">Pests</a>
+  <a href="govscheme.html">Govt Schemes</a>
+</nav>
+
+<div class="container">
+  <div class="weather-card" id="weatherCard">
+    <h2>Fetching your location and weather...</h2>
+  </div>
+
+  <!-- Manual Search Weather Card -->
+  <div class="weather-card">
+    <h2>Search Weather by City</h2>
+    <div class="search-container">
+      <input type="text" id="cityInput" placeholder="Enter city name" />
+      <button onclick="searchWeather()">Search</button>
+    </div>
+    <div id="searchResult" style="margin-top: 20px;"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>&copy; 2025 AgroAlert | Privacy | Terms</p>
+</div>
+
+<script>
+  const apiKey = '80de2f67c704d9dd6e16429e1675d303'; // Your API key
+  
+  function getLocationAndWeather() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(showWeather, showError, { timeout: 10000 });
+    } else {
+      document.getElementById('weatherCard').innerHTML = "<h2>Geolocation is not supported by this browser.</h2>";
+    }
+  }
+  
+  async function fetchWithTimeout(resource, options = {}) {
+    const { timeout = 10000 } = options;
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(resource, {
+        ...options,
+        signal: controller.signal
+      });
+      clearTimeout(id);
+      return response;
+    } catch (error) {
+      clearTimeout(id);
+      throw error;
+    }
+  }
+  
+  async function showWeather(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    const units = 'metric';
+  
+    try {
+      document.getElementById('weatherCard').innerHTML = `<h2>Fetching weather data...</h2>`;
+      const response = await fetchWithTimeout(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=${units}&appid=${apiKey}`);
+      const data = await response.json();
+  
+      if (data.cod === 200) {
+        displayWeather(data, 'weatherCard');
+      } else {
+        document.getElementById('weatherCard').innerHTML = `<h2>Unable to fetch weather data.</h2>`;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        document.getElementById('weatherCard').innerHTML = `<h2>Weather request timed out. Please try again.</h2>`;
+      } else {
+        document.getElementById('weatherCard').innerHTML = `<h2>Error fetching weather data.</h2>`;
+      }
+    }
+  }
+  
+  function getFarmerAdvice(weather, temperature, wind) {
+    if (wind > 20) {
+      return "Strong winds expected. Secure your greenhouses and protect delicate crops.";
+    } else if (weather.includes("Rain")) {
+      return "Heavy rains expected. Ensure proper drainage in your fields to prevent waterlogging.";
+    } else if (weather.includes("Clear")) {
+      return "Clear skies! Ideal time for harvesting and pesticide spraying.";
+    } else if (weather.includes("Clouds")) {
+      return "Cloudy weather. Good for sowing seeds and conserving soil moisture.";
+    } else if (temperature > 35) {
+      return "High temperatures detected. Ensure crops are irrigated properly to avoid heat stress.";
+    } else if (temperature < 15) {
+      return "Low temperatures detected. Protect seedlings and sensitive crops.";
+    } else {
+      return "Weather is stable. Regular farming activities can continue.";
+    }
+  }
+  
+  function showError(error) {
+    let message = "";
+    switch(error.code) {
+      case error.PERMISSION_DENIED:
+        message = "User denied the request for Geolocation.";
+        break;
+      case error.POSITION_UNAVAILABLE:
+        message = "Location information is unavailable.";
+        break;
+      case error.TIMEOUT:
+        message = "The request to get user location timed out.";
+        break;
+      case error.UNKNOWN_ERROR:
+        message = "An unknown error occurred.";
+        break;
+    }
+    document.getElementById('weatherCard').innerHTML = `<h2>${message}</h2>`;
+  }
+
+  // Search weather by city name
+  async function searchWeather() {
+    const city = document.getElementById('cityInput').value.trim();
+    if (city === '') {
+      alert('Please enter a city name.');
+      return;
+    }
+
+    const units = 'metric';
+    try {
+      document.getElementById('searchResult').innerHTML = `<h2>Fetching weather data...</h2>`;
+      const response = await fetchWithTimeout(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=${units}&appid=${apiKey}`);
+      const data = await response.json();
+  
+      if (data.cod === 200) {
+        displayWeather(data, 'searchResult');
+      } else {
+        document.getElementById('searchResult').innerHTML = `<h2>City not found. Please check the name.</h2>`;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        document.getElementById('searchResult').innerHTML = `<h2>Weather request timed out. Please try again.</h2>`;
+      } else {
+        document.getElementById('searchResult').innerHTML = `<h2>Error fetching weather data.</h2>`;
+      }
+    }
+  }
+
+  // Display weather card (reused for both location and search)
+  function displayWeather(data, elementId) {
+    const location = data.name ? data.name : "your area";
+    const temperature = data.main.temp;
+    const weather = data.weather[0].main;
+    const humidity = data.main.humidity;
+    const wind = data.wind.speed;
+    const advice = getFarmerAdvice(weather, temperature, wind);
+
+    document.getElementById(elementId).innerHTML = `
+      <h2>Weather in ${location}</h2>
+      <div class="weather-details">
+        <div>
+          <img src="https://img.icons8.com/color/48/temperature.png" alt="Temperature Icon"/>
+          <strong>Temperature:</strong><br>${temperature}°C
+        </div>
+        <div>
+          <img src="https://img.icons8.com/color/48/partly-cloudy-day--v1.png" alt="Weather Icon"/>
+          <strong>Condition:</strong><br>${weather}
+        </div>
+        <div>
+          <img src="https://img.icons8.com/color/48/humidity.png" alt="Humidity Icon"/>
+          <strong>Humidity:</strong><br>${humidity}%
+        </div>
+        <div>
+          <img src="https://img.icons8.com/color/48/wind.png" alt="Wind Icon"/>
+          <strong>Wind Speed:</strong><br>${wind} km/h
+        </div>
+      </div>
+      <div class="advice">
+        <h3>Farmer Advice:</h3>
+        <p>${advice}</p>
+      </div>
+    `;
+  }
+  
+  window.onload = getLocationAndWeather;
+</script>
+
+</body>
+</html>

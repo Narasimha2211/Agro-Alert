@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroAlert</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Common green theme */
+    :root {
+      --primary-color: #4CAF50;
+      --text-light: #ffffff;
+    }
+
+    /* Full Header */
+    .full-header {
+      height: 100vh;
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.5s ease;
+      padding: 10px 0;
+    }
+    
+
+    .full-header h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .full-header p {
+      font-size: 1.5rem;
+      max-width: 600px;
+    }
+
+    /* Sticky Header with Nav */
+    .main-content {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        color: var(--text-light);
+        padding: 15px 0;
+        text-align: center;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+    }
+
+    .main-content.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .main-content header h1 {
+        margin: 0;
+        font-size: 32px; /* Increased font size */
+    }
+
+    nav {
+        width: 100%;
+        background-color: #000; /* Full-width black background */
+        display: flex;
+        justify-content: center;
+         /* Increased padding to move nav lower */
+        margin-top: 33px;
+        margin-bottom: -20px;
+    }
+
+    nav a {
+        color: white;
+        padding: 14px 20px;
+        text-decoration: none;
+        text-align: center;
+        display: block;
+        width: auto;
+        font-size: 18px; /* Optional: Increase font size for links */
+    }
+
+    nav a:hover {
+        background-color: #ddd;
+        color: black;
+    }
+
+    /* Page content */
+    .page-content {
+      padding: 120px 20px 20px 20px;
+    }
+
+    .spacer {
+      height: 1000px;
+    }
+
+    /* New content styles */
+    body {
+      background-color: #f0f8ff;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #333;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+    nav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+    .container {
+      padding: 20px;
+      margin-top: 100px;
+    }
+    
+    .region-select, .alert-section {
+      margin-bottom: 20px;
+      margin: 30px;
+    }
+    
+    .alert-section {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.alert-box {
+  flex: 1 1 300px;
+  max-width: 350px;
+  min-height: 300px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: 120px 80px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+}
+
+.alert-box:hover {
+  transform: scale(1.05);
+}
+
+.alert-box h4 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.alert-box p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  padding: 0 10px;
+}
+
+    .alert-box button {
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .alert-box button:hover {
+      background-color: #45a049;
+    }
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #333;
+      color: white;
+      margin-top: 20px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .location-search {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #locationInput {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #4CAF50;
+      border-radius: 5px;
+      width: 200px;
+    }
+
+    #searchButton {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #searchButton:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fullscreen Header -->
+<div id="fullHeader" class="full-header">
+  <h1>AgroAlert</h1>
+  <p style="justify-content: center;">AgroAlert is a smart platform designed to keep farmers informed and empowered. It provides real-time weather updates, pest types, and information on government schemes, helping farmers make better decisions and boost productivity.</p>
+</div>
+
+<!-- Sticky Small Header + Nav -->
+<div id="smallHeader" class="main-content">
+  <header>
+    <h1>AgroAlert</h1>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="weatheralert.html">Weather Alerts</a>
+    <a href="pestoutbreak.html">Pests</a>
+    <a href="govscheme.html">Govt Schemes</a>
+  </nav>
+</div>
+<!-- New Content Section -->
+<!-- New Content Section -->
+<div class="container" style="margin-top: 100px; text-align: center;">
+  <h2 style="margin-top: 40px;">EXPLORE THE FEATURES OF AGROALERT</h2>
+
+  <!-- Alerts Section -->
+  <div class="alert-section" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <!-- Weather Alert Box -->
+    <a href="weatheralert.html" class="alert-box" style="width: 250px; text-decoration: none; color: inherit; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+      <img src="weatheralert.jpg" alt="Weather Alert" style="width: 100%; height: 150px; object-fit: cover;">
+      <div style="padding: 10px;">
+        <h4>Weather Alert:</h4>
+        <p>Identify how the weather is in your location!</p>
+        <button>View More</button>
+      </div>
+    </a>
+
+    <!-- Pest Outbreak Alert Box -->
+    <a href="pestoutbreak.html" class="alert-box" style="width: 250px; text-decoration: none; color: inherit; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+      <img src="pest.png" alt="Pests" style="width: 100%; height: 150px; object-fit: contain;">
+      <div style="padding: 10px;">
+        <h4>Pests:</h4>
+        <p>There are various types of pests. Learn about them now!</p>
+        <button>View More</button>
+      </div>
+    </a>
+
+    <!-- Govt Scheme Alert Box -->
+    <a href="govscheme.html" class="alert-box" style="width: 250px; text-decoration: none; color: inherit; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+      <img src="farmer.png" alt="Govt Scheme" style="width: 100%; height: 150px; object-fit: contain;">
+      <div style="padding: 10px;">
+        <h4>Govt Schemes:</h4>
+        <p>Government has launched many schemes for farmers. Apply now!</p>
+        <button>Apply Now</button>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<!-- Footer -->
+<div class="footer">
+  <p>&copy; 2025 AgroAlert | Privacy | Terms</p>
+</div>
+
+<!-- JavaScript for scroll behavior -->
+<script>
+ const fullHeader = document.getElementById('fullHeader');
+const smallHeader = document.getElementById('smallHeader');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const fadePoint = 200; // Adjust this for faster or slower transition
+
+  // Instant opacity change for the full header
+  fullHeader.style.opacity = 1 - Math.min(scrollY / fadePoint, 1);
+
+  // Instant opacity change for the small header (becomes visible immediately when scrolling down)
+  if (scrollY > 0) {
+    smallHeader.style.opacity = 1; // Small header becomes fully visible when scrolling down
+  }
+
+
+  if (smallHeader.style.opacity > 0.1) {
+    smallHeader.style.pointerEvents = 'auto';
+  } else {
+    smallHeader.style.pointerEvents = 'none';
+  }
+
+  // Adjust the height of the full header instantly
+  if (scrollY > 0) {
+    fullHeader.style.height = '0vh'; // Instant reduction of the height when scrolling down
+  }
+});
+</script>
+
+</body>
+</html>
