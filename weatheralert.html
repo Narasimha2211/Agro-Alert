@@ -147,8 +147,10 @@
   <p>&copy; 2025 AgroAlert | Privacy | Terms</p>
 </div>
 
+<!-- config.js is gitignored; copy config.example.js to config.js and add your key -->
+<script src="config.js"></script>
 <script>
-  const apiKey = '80de2f67c704d9dd6e16429e1675d303'; // Your API key
+  const apiKey = (window.AGRO_ALERT_CONFIG || {}).OPENWEATHER_API_KEY || '';
   
   function getLocationAndWeather() {
     if (navigator.geolocation) {
